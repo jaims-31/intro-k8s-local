@@ -29,3 +29,13 @@ We implemented a `Makefile` to automate the workflow.
    ```bash
    make forward
    ```
+
+
+## 🏗️ Architecture & Core Concepts Demonstrated
+Deployments: Manages 3 identical replicas of Nginx (nginx:alpine) ensuring high availability.
+
+Services: A ClusterIP service to expose the Nginx pods internally.
+
+Resilience (Auto-healing): Tested by manually deleting a pod; Kubernetes automatically spawned a replacement immediately to maintain the desired state of 3 replicas.
+
+Clean up: Run make cluster-down to destroy the local cluster and free up resources.
