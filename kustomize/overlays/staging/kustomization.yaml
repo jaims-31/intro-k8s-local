@@ -1,0 +1,11 @@
+resources:
+  - ../../base
+
+namespace: staging
+
+replicas:
+  - name: nginx-deployment
+    count: 1
+
+commonLabels:
+  app.kubernetes.io/instance: nginx-staging
