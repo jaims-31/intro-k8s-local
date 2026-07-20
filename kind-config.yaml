@@ -1,0 +1,26 @@
+apiVersion: kind.x-k8s.io/v1alpha4
+kind: Cluster
+name: tp-k8s-ha
+nodes:
+  # 3 Control Plane Nodes for High Availability (HA)
+  - role: control-plane
+    kubeadmConfigPatches:
+      - |
+        kind: InitConfiguration
+        nodeRegistration:
+          kubeletExtraArgs:
+            node-labels: "ingress-ready=true"
+    extraPortMappings:
+      - containerPort: 80
+        hostPort: 80
+        protocol: TCP
+      - containerPort: 443
+        hostPort: 443
+        protocol: TCP
+  - role: control-plane
+  - role: control-plane
+
+  # 3 Worker Nodes for Workload Distribution
+  - role: worker
+  - role: worker
+  - role: worker
