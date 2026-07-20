@@ -14,3 +14,18 @@ We implemented a `Makefile` to automate the workflow.
    ```bash
    make cluster-up
    ```
+
+2. **Deploy the application (Nginx with 3 replicas & Service)**
+   ```bash
+   make deploy
+   ```
+
+3. **Check the infrastructure status**
+   ```bash
+   make status
+   ```
+
+4. **Access the application (Port-forwarding to localhost:8080)**
+   ```bash
+   make forward
+   ```
