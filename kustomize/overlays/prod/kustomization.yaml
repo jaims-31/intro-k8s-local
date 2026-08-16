@@ -1,0 +1,12 @@
+resources:
+  - ../../base
+  - ingress.yaml
+
+namespace: prod
+
+replicas:
+  - name: nginx-deployment
+    count: 3
+
+commonLabels:
+  app.kubernetes.io/instance: nginx-prod
